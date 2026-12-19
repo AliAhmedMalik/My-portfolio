@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/inter-tight/index.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource-variable/roboto-flex/full.css';
+@import './animations.css';
+
+@theme {
+  --color-ink: #0b0b0a;
+  --color-ink-2: #141412;
+  --color-ink-3: #1d1d1a;
+  --color-bone: #ece9e2;
+  --color-bone-2: #dedad1;
+  --color-mute: #8d8a82;
+  --color-mute-dark: #5f5d58;
+  --color-accent: #ff5a1f;
+  --color-lime: #d7ff3a;
+
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter Tight Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-flex: 'Roboto Flex Variable', 'Archivo Variable', sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    background: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Custom cursor: hide native cursor only when the custom one is active ---------- */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+/* ---------- Utilities ---------- */
+@utility container-x {
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+@utility section-y {
+  padding-block: clamp(6rem, 14vw, 12rem);
+}
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+@utility text-outline {
+  /* fill-color (not color) keeps currentColor available for the stroke */
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+@utility hairline {
+  border-color: color-mix(in oklab, currentColor 16%, transparent);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  transform: translateY(-200%);
+  background: var(--color-bone);
+  color: var(--color-ink);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* GSAP SplitText line masks */
+.split-line-mask {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
