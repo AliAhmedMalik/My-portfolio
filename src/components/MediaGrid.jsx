@@ -1,35 +1,19 @@
 import AnimatedContent from './reactbits/AnimatedContent';
 import Photo from './Photo';
 
-/** Optional video, then photos in a row at equal height (widths follow each photo's shape). */
-export default function MediaGrid({ video, images = [] }) {
+/** The first photo large, the others stacked beside it. */
+export default function MediaGrid({ images }) {
+  const [lead, ...rest] = images;
   return (
-    <div className="mt-6 space-y-6">
-      {video && (
-        <AnimatedContent wipe="up" distance={30} duration={1.1}>
-          <figure>
-            <video
-              src={video.src}
-              poster={video.poster}
-              width={video.width}
-              height={video.height}
-              controls
-              playsInline
-              preload="none"
-              aria-label={video.caption}
-              className="h-auto w-full rounded-md border border-line bg-ink"
-            />
-            <figcaption className="mt-2 text-sm text-muted">{video.caption}</figcaption>
-          </figure>
-        </AnimatedContent>
-      )}
-      <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
-        {images.map((img, i) => (
-          <div key={img.src} className="min-w-0 sm:basis-0" style={{ flexGrow: img.width / img.height }}>
-            <AnimatedContent wipe="up" distance={30} duration={1} delay={i * 0.12}>
-              <Photo {...img} imgClassName="h-auto w-full" />
-            </AnimatedContent>
-          </div>
+    <div className="mt-6 grid max-w-3xl gap-5 sm:grid-cols-2 sm:items-start">
+      <AnimatedContent wipe="up" distance={30} duration={1.1}>
+        <Photo {...lead} imgClassName="h-auto w-full" />
+      </AnimatedContent>
+      <div className="space-y-5">
+        {rest.map((img, i) => (
+          <AnimatedContent key={img.src} wipe="up" distance={30} duration={1} delay={0.15 * (i + 1)}>
+            <Photo {...img} imgClassName="h-auto w-full" />
+          </AnimatedContent>
         ))}
       </div>
     </div>

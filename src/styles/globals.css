@@ -20,6 +20,8 @@
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    /* GSAP and Lenis manage the scroll position; the browser must not shift it as well */
+    overflow-anchor: none;
   }
   body {
     font-family: var(--font-sans);

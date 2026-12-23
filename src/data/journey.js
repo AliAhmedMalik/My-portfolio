@@ -1,8 +1,6 @@
 import mensMentalLogo from '../assets/images/mensmental-logo.webp';
 import mensMentalPoster from '../assets/images/mensmental-poster.webp';
 import mensMentalInfographic from '../assets/images/mensmental-infographic.webp';
-import mensMentalClip from '../assets/video/mensmental-clip.mp4';
-import mensMentalClipPoster from '../assets/images/mensmental-clip-poster.webp';
 import ironmanTeam from '../assets/images/ironman-team.webp';
 import ironmanFinish from '../assets/images/ironman-finish.webp';
 import ironmanDesk from '../assets/images/ironman-desk.webp';
@@ -39,16 +37,27 @@ export const education = [
 /**
  * EXPERIENCE & VOLUNTEERING — most recent first. Taken from the CVs.
  *
+ * id:   used by the map and the skills to link here
+ * type: one of experienceTypes below
+ *
  * Optional extras for an entry:
- *   deal:    a small buy/sell example { title, text, buy, sell, stock }
- *   video:   { src, poster, width, height, caption }
+ *   deal:    a small buy/sell example { title, place, text, buy, sell, sold }
  *   images:  [{ src, alt, width, height, caption }]
  *   gallery: 'grid' (default) or 'strip' (moves sideways as you scroll)
  */
 
+export const experienceTypes = [
+  { id: 'all', label: 'All' },
+  { id: 'work', label: 'Work' },
+  { id: 'own', label: 'Own projects' },
+  { id: 'volunteering', label: 'Volunteering' },
+];
+
 export const experience = [
   {
-    dates: '2026 – Aug 2026',
+    dates: 'Feb 2026 – Aug 2026',
+    id: 'neighborhood-bagels',
+    type: 'work',
     title: 'Neighborhood Bagels',
     role: 'Kitchen manager / floor manager · Antwerp, Belgium',
     points: [
@@ -58,6 +67,8 @@ export const experience = [
   },
   {
     dates: 'Dec 2025 – Aug 2026',
+    id: 'prep-kitchen',
+    type: 'work',
     title: 'The Prep Kitchen',
     role: 'Server, prep cook and dishwasher · Antwerp, Belgium',
     points: [
@@ -68,12 +79,16 @@ export const experience = [
   },
   {
     dates: 'Jan 2026 – Jun 2026',
+    id: 'baroque',
+    type: 'work',
     title: 'Baroque Baroque Catering',
     role: 'Extra staff · Antwerp, Belgium',
     points: ['Supported catering events with setup, service and breakdown, and assisted in the kitchen.'],
   },
   {
     dates: 'Jun 2024',
+    id: 'reselling',
+    type: 'own',
     title: 'Reselling',
     role: 'Independent',
     points: [
@@ -83,27 +98,22 @@ export const experience = [
     deal: {
       title: 'Google Maps review cards',
       place: 'Antwerp, Belgium',
-      text: 'I also sold Google Maps review cards to restaurants in Antwerp.',
+      text: 'I bought Google Maps review cards for €3 each and sold 80 of them to restaurants in Antwerp for €30 each.',
       buy: 3,
       sell: 30,
-      stock: 80,
+      sold: 80,
     },
   },
   {
     dates: 'Nov 2023 – Jan 2024',
+    id: 'mens-mental',
+    type: 'own',
     title: 'Men’s Mental',
     role: 'Co-founder · short film director, social media manager, video editor',
     points: [
       'Created and led an organisation raising awareness of men’s mental health.',
       'Directed and produced a short film, and published a book on raising awareness that was later displayed in my school’s library.',
     ],
-    video: {
-      src: mensMentalClip,
-      poster: mensMentalClipPoster,
-      width: 1280,
-      height: 720,
-      caption: 'Video clip from the project',
-    },
     images: [
       {
         src: mensMentalPoster,
@@ -130,6 +140,8 @@ export const experience = [
   },
   {
     dates: 'Mar 2023',
+    id: 'runtalya',
+    type: 'volunteering',
     title: 'Runtalya Marathon',
     role: 'Registration and awareness helper',
     points: [
@@ -139,6 +151,8 @@ export const experience = [
   },
   {
     dates: 'Feb 2023',
+    id: 'earthquake-relief',
+    type: 'volunteering',
     title: 'Türkiye Earthquake Aid Relief',
     role: 'Volunteer worker',
     points: [
@@ -148,6 +162,8 @@ export const experience = [
   },
   {
     dates: 'Nov 2022 & Nov 2023',
+    id: 'ironman',
+    type: 'volunteering',
     title: 'IRONMAN 70.3 Turkey — The IRONMAN Group',
     role: 'Official volunteer · registration, support staff, translator, aid station manager and desk help',
     points: [

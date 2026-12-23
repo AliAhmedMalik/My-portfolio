@@ -11,7 +11,7 @@ export function useReveal(scope) {
       gsap.utils.toArray('[data-reveal]', scope.current).forEach((el) => {
         gsap.from(el, {
           y: 16,
-          autoAlpha: 0,
+          opacity: 0,
           duration: 0.7,
           ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 90%', once: true },
