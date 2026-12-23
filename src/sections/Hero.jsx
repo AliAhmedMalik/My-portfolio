@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { MapPin, GraduationCap } from 'lucide-react';
 import { gsap, useGSAP, prefersReducedMotion } from '../utils/motion';
 import { profile, fullName } from '../data/profile';
+import SplitText from '../components/reactbits/SplitText';
 import { useScroll } from '../hooks/useLenis';
 
 export default function Hero() {
@@ -11,7 +12,24 @@ export default function Hero() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from('[data-hero]', { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out' });
+
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      intro
+        .from('[data-hero]', { y: 22, autoAlpha: 0, duration: 0.9, stagger: 0.09 }, 0.25)
+        .fromTo(
+          '[data-portrait]',
+          { clipPath: 'inset(100% 0% 0% 0% round 8px)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 8px)', duration: 1.3, ease: 'power4.inOut' },
+          0.1,
+        )
+        .from('[data-portrait] img', { scale: 1.25, duration: 1.6 }, 0.3);
+
+      // the portrait drifts a little slower than the page
+      gsap.to('[data-portrait-wrap]', {
+        yPercent: 14,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
     },
     { scope: root },
   );
@@ -23,8 +41,16 @@ export default function Hero() {
           <p data-hero className="eyebrow">
             Personal &amp; academic portfolio
           </p>
-          <h1 data-hero id="hero-title" className="mt-4 text-5xl md:text-6xl">
-            {fullName}
+          <h1 id="hero-title" aria-label={fullName} className="mt-4 text-5xl md:text-7xl">
+            <SplitText
+              tag="span"
+              text={fullName}
+              trigger="load"
+              textAlign="left"
+              delay={45}
+              duration={1}
+              className="pb-[0.12em]"
+            />
           </h1>
           <p data-hero className="mt-5 max-w-xl text-xl text-ink/85 md:text-2xl md:leading-snug">
             {profile.title} at the {profile.school}.
@@ -67,14 +93,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <img
-          data-hero
-          src={profile.portrait.src}
-          alt={profile.portrait.alt}
-          width="591"
-          height="709"
-          className="mx-auto w-52 rounded-lg border border-line object-cover md:w-64"
-        />
+        <div data-portrait-wrap className="mx-auto w-52 md:w-64">
+          <div data-portrait className="overflow-hidden rounded-lg">
+            <img src={profile.portrait.src} alt={profile.portrait.alt} width="591" height="709" className="w-full" />
+          </div>
+        </div>
       </div>
     </section>
   );
