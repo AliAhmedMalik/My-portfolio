@@ -2,11 +2,12 @@ import { useRef } from 'react';
 import { profile } from '../data/profile';
 import { useReveal } from '../hooks/useReveal';
 import ScrollReveal from '../components/reactbits/ScrollReveal';
+import PlacesMap from '../components/PlacesMap';
 import SectionTitle from '../components/SectionTitle';
 
 const [lead, ...rest] = profile.about;
 
-export default function About() {
+export default function About({ onShow }) {
   const root = useRef(null);
   useReveal(root);
   return (
@@ -29,6 +30,12 @@ export default function About() {
             </p>
           ))}
         </div>
+      </div>
+      <div className="container-page mt-16 md:mt-24">
+        <h3 className="mb-8 text-2xl md:text-3xl" data-reveal>
+          Places that shaped me
+        </h3>
+        <PlacesMap onShow={onShow} />
       </div>
     </section>
   );

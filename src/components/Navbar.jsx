@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { gsap, ScrollTrigger, useGSAP } from '../utils/motion';
+import Logo from './Logo';
 import { navLinks } from '../data/navigation';
 import { fullName } from '../data/profile';
 import { useScroll } from '../hooks/useLenis';
@@ -51,7 +52,8 @@ export default function Navbar() {
       }`}
     >
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between">
-        <a href="#top" onClick={(e) => go(e, 0)} className="font-serif text-lg font-semibold">
+        <a href="#top" onClick={(e) => go(e, 0)} className="flex items-center gap-2.5 font-serif text-lg font-semibold">
+          <Logo />
           {fullName}
         </a>
 

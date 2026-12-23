@@ -24,6 +24,22 @@ export default function Hero() {
         )
         .from('[data-portrait] img', { scale: 1.25, duration: 1.6 }, 0.3);
 
+      // on devices with a mouse, the portrait leans slightly towards the pointer
+      const mm = gsap.matchMedia();
+      mm.add('(hover: hover) and (pointer: fine)', () => {
+        const card = root.current.querySelector('[data-portrait]');
+        gsap.set(card, { transformPerspective: 700 });
+        const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+        const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+        const move = (e) => {
+          rx(gsap.utils.mapRange(0, window.innerHeight, 6, -6, e.clientY));
+          ry(gsap.utils.mapRange(0, window.innerWidth, -8, 8, e.clientX));
+        };
+        const el = root.current;
+        el.addEventListener('pointermove', move);
+        return () => el.removeEventListener('pointermove', move);
+      });
+
       // the portrait drifts a little slower than the page
       gsap.to('[data-portrait-wrap]', {
         yPercent: 14,
