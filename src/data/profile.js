@@ -1,59 +1,34 @@
 /**
- * PERSONAL DETAILS — edit everything about "you" here.
- * Every section reads from this file, so you never need to touch components.
+ * PERSONAL DETAILS — every section reads from this file.
+ * Edit the text inside the quotes; keep the quotes and commas.
  */
 import portrait from '../assets/images/portrait.webp';
 
 export const profile = {
   firstName: 'Ali',
   lastName: 'Ahmed',
-  monogram: 'AA',
-  roles: ['Designer', 'Animator', 'Creator'],
-  headline: 'Creative Developer',
 
-  // Studies
-  study: {
-    degree: 'BSc Procurement & Supply Chain',
-    school: 'University of Kigali',
-    schoolShort: 'UoK',
-    graduation: '2028',
-  },
-
-  location: {
-    city: 'Kigali',
-    country: 'Rwanda',
-    timeZone: 'Africa/Kigali', // used for the live local clock
-  },
-
-  availability: {
-    open: true, // set to false to switch the status dot to "busy"
-    label: 'Open to freelance & collaborations',
-    busyLabel: 'Currently booked',
-  },
+  title: 'Supplies & Procurement Management student',
+  school: 'University of Kigali',
+  degreeFocus: 'Supply Chain Management · Procurement and Logistics',
+  location: 'Kigali, Rwanda',
+  classOf: '2028',
 
   intro:
-    'I create digital experiences through design, motion, and code. I turn ideas into meaningful visual experiences.',
+    'This is my personal and academic portfolio: a place to share who I am, what I have studied and worked on, and where I hope to go next.',
 
-  about: {
-    statement:
-      "I'm a multidisciplinary creative working at the intersection of design, animation, and technology. I enjoy experimenting with visual systems, building interactive experiences, and bringing ideas to life through motion and code.",
-    study:
-      'By day I study Procurement & Supply Chain at the University of Kigali. It taught me to think in systems: how pieces flow, where friction hides and how small decisions ripple outward. I bring that same thinking to every interface I design.',
-    philosophy:
-      'Good design is invisible structure. Motion should explain, not decorate. Every pixel, frame and line of code has to earn its place.',
-    whatIDo:
-      'Interfaces, visual identities and motion systems — designed, animated and built end to end, so nothing gets lost between the idea and the browser.',
-    approach:
-      'I start with questions, sketch fast, prototype early and refine in the browser — where design, motion and code meet for real.',
-  },
+  about: [
+    'Hi, I’m Ali Ahmed, a Pakistani national studying for a Bachelor of Science with Honours in Supplies & Procurement Management at the University of Kigali.',
+    'I grew up in Rwanda and completed my high school diploma in Türkiye, which sparked my interest in supply chain, procurement and business operations. I have also lived in Antwerp, Belgium.',
+    'My multicultural background and experiences have shaped my perspective, and I speak English, Urdu and Turkish.',
+  ],
 
   portrait: {
     src: portrait,
-    alt: 'Portrait of Ali Ahmed by the sea, wearing sunglasses',
+    alt: 'Portrait of Ali Ahmed',
   },
 
   email: 'aliahmedicca@gmail.com',
-  cv: './cv.pdf', // file lives in /public — replace with an up-to-date CV, or set to null to hide the link
 };
 
 export const fullName = `${profile.firstName} ${profile.lastName}`;
