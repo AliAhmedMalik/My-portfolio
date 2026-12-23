@@ -32,7 +32,7 @@ export default function Education() {
   return (
     <section id="education" ref={root} aria-labelledby="education-title" className="section-y">
       <div className="container-page">
-        <SectionTitle id="education-title" eyebrow="Education" title="My academic journey" />
+        <SectionTitle id="education-title" title="Education" />
         <div data-timeline className="relative border-l border-line pl-8 md:ml-2">
           <span data-line aria-hidden="true" className="absolute -left-px top-0 h-full w-0.5 origin-top bg-accent" />
           <ol>

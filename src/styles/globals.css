@@ -2,6 +2,9 @@
 @import '@fontsource-variable/source-serif-4/index.css';
 @import '@fontsource-variable/source-sans-3/index.css';
 
+/* the Supplier360 app has its own styles; do not collect its class names here */
+@source not '../../supplier360';
+
 @theme {
   --color-paper: #fbfaf7;
   --color-paper-2: #f2f0ea;
@@ -9,6 +12,8 @@
   --color-muted: #5f5e59;
   --color-line: #e2dfd6;
   --color-accent: #1f5a46;
+  --color-forest: #14382c;
+  --color-gold: #e3b23c;
 
   --font-serif: 'Source Serif 4 Variable', Georgia, serif;
   --font-sans: 'Source Sans 3 Variable', system-ui, sans-serif;
@@ -64,13 +69,6 @@ html.lenis body {
 }
 @utility section-y {
   padding-block: clamp(4.5rem, 10vw, 7rem);
-}
-@utility eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
 }
 
 .skip-link {

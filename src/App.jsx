@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Research from './sections/Research';
 import Education from './sections/Education';
 import Experience from './sections/Experience';
 import Skills from './sections/Skills';
@@ -57,6 +58,7 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Research />
         <About onShow={showExperience} />
         <Education />
         <Experience filter={filter} onFilter={setFilter} />

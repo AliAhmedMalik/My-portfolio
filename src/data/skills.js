@@ -1,5 +1,6 @@
 /**
  * SKILLS — click a skill on the site to see what it means and where it was used.
+ * research: true links the skill to the Supplier360 research section.
  * usedIn: ids of entries in journey.js (experience). Leave empty for skills from the degree.
  */
 export const skillGroups = [
@@ -9,11 +10,18 @@ export const skillGroups = [
       {
         name: 'Procurement',
         text: 'Deciding what an organisation needs, choosing who to buy it from and agreeing the terms.',
+        research: true,
         usedIn: [],
       },
       {
         name: 'Supply Chain Management',
         text: 'Coordinating every step between a supplier and the final customer, so goods arrive on time and at the right cost.',
+        usedIn: [],
+      },
+      {
+        name: 'Supplier evaluation',
+        text: 'Judging how well a supplier delivers, from recorded evidence on time, quality and compliance.',
+        research: true,
         usedIn: [],
       },
       {
@@ -66,7 +74,7 @@ export const skillGroups = [
 ];
 
 export const languages = [
-  { name: 'English', level: 'Full professional proficiency · IELTS 7.0 overall (C1), Jan 2024' },
+  { name: 'English', level: 'Full professional proficiency. IELTS 7.0 overall (C1), Jan 2024' },
   { name: 'Urdu', level: 'Native or bilingual proficiency' },
   { name: 'Turkish', level: 'Limited working proficiency' },
 ];

@@ -21,6 +21,7 @@ All text lives in `src/data/`. Change the text inside the quotes and keep the qu
 | What | File |
 | --- | --- |
 | Name, headline, intro, About paragraphs, email, portrait | `src/data/profile.js` |
+| Research project (Supplier360) | `src/data/research.js` |
 | Education, experience & volunteering | `src/data/journey.js` |
 | Skills (with explanations and links to experience) | `src/data/skills.js` |
 | Places on the map | `src/data/places.js` |

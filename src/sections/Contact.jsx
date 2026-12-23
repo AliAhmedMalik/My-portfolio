@@ -13,9 +13,8 @@ export default function Contact() {
       <div className="container-page">
         <SectionTitle
           id="contact-title"
-          eyebrow="Contact"
           title="Say hello"
-          intro="If you would like to talk about my studies, my projects or supply chains in general, I am happy to hear from you."
+          intro="If you would like to talk about my studies, my research or supply chains in general, I am happy to hear from you."
         />
         <div className="flex flex-wrap gap-3" data-reveal>
           <a

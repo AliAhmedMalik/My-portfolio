@@ -54,10 +54,7 @@ export default function Hero() {
     <section id="top" ref={root} aria-labelledby="hero-title" className="container-page pb-16 pt-32 md:pb-24 md:pt-40">
       <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
         <div>
-          <p data-hero className="eyebrow">
-            Personal &amp; academic portfolio
-          </p>
-          <h1 id="hero-title" aria-label={fullName} className="mt-4 text-5xl md:text-7xl">
+          <h1 id="hero-title" aria-label={fullName} className="text-5xl md:text-7xl">
             <SplitText
               tag="span"
               text={fullName}
@@ -71,10 +68,7 @@ export default function Hero() {
           <p data-hero className="mt-5 max-w-xl text-xl text-ink/85 md:text-2xl md:leading-snug">
             {profile.title} at the {profile.school}.
           </p>
-          <p data-hero className="mt-2 text-muted">
-            {profile.degreeFocus}
-          </p>
-          <p data-hero className="mt-5 max-w-xl text-muted">
+          <p data-hero className="mt-5 max-w-xl text-lg text-muted">
             {profile.intro}
           </p>
           <ul data-hero className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-muted">
@@ -87,14 +81,14 @@ export default function Hero() {
           </ul>
           <div data-hero className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#about"
+              href="#research"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#about', { offset: -64 });
+                scrollTo('#research', { offset: -64 });
               }}
               className="rounded-md bg-accent px-5 py-2.5 font-medium text-paper transition-opacity hover:opacity-90"
             >
-              About me
+              See my research
             </a>
             <a
               href="#contact"

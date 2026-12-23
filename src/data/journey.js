@@ -5,13 +5,13 @@ export const education = [
   {
     dates: 'Sep 2024 – Sep 2028 (expected)',
     title: 'Bachelor of Science with Honours in Supplies and Procurement Management',
-    place: 'University of Kigali · Kigali, Rwanda',
+    place: 'University of Kigali, Kigali, Rwanda',
     details: ['Supply Chain Management / Procurement and Logistics.'],
   },
   {
     dates: 'Jun 2020 – Jun 2024',
     title: 'High School Diploma — Turkish Lise Diploması',
-    place: 'Antalya Toplum Koleji · Antalya, Türkiye',
+    place: 'Antalya Toplum Koleji, Antalya, Türkiye',
     details: [
       'Grades 9–10: Cambridge curriculum alongside the Turkish Lise Diploması.',
       'Grades 11–12: Turkish Lise Diploması alongside IB Diploma Programme (IBDP) course-level classes.',
@@ -21,7 +21,7 @@ export const education = [
   {
     dates: '',
     title: 'Cambridge Checkpoint',
-    place: 'Wellspring Academy · Rwanda',
+    place: 'Wellspring Academy, Rwanda',
     details: [],
   },
 ];
@@ -49,7 +49,7 @@ export const experience = [
     id: 'neighborhood-bagels',
     type: 'work',
     title: 'Neighborhood Bagels',
-    role: 'Kitchen manager / floor manager · Antwerp, Belgium',
+    role: 'Kitchen manager / floor manager, Antwerp, Belgium',
     points: [
       'Coordinated kitchen and floor staff.',
       'Prepared ingredients and toppings, made bagels and handled inventory.',
@@ -60,7 +60,7 @@ export const experience = [
     id: 'prep-kitchen',
     type: 'work',
     title: 'The Prep Kitchen',
-    role: 'Server, prep cook and dishwasher · Antwerp, Belgium',
+    role: 'Server, prep cook and dishwasher, Antwerp, Belgium',
     points: [
       'Prepared ingredients and supported kitchen staff to ensure fast, consistent service.',
       'Served customers and managed table turnover during busy shifts.',
@@ -72,7 +72,7 @@ export const experience = [
     id: 'baroque',
     type: 'work',
     title: 'Baroque Baroque Catering',
-    role: 'Extra staff · Antwerp, Belgium',
+    role: 'Extra staff, Antwerp, Belgium',
     points: ['Supported catering events with setup, service and breakdown, and assisted in the kitchen.'],
   },
   {
@@ -99,7 +99,7 @@ export const experience = [
     id: 'mens-mental',
     type: 'own',
     title: 'Men’s Mental',
-    role: 'Co-founder · short film director, social media manager, video editor',
+    role: 'Co-founder, short film director, social media manager, video editor',
     points: [
       'Created and led an organisation raising awareness of men’s mental health.',
       'Directed and produced a short film, and published a book on raising awareness that was later displayed in my school’s library.',
@@ -132,7 +132,7 @@ export const experience = [
     id: 'ironman',
     type: 'volunteering',
     title: 'IRONMAN 70.3 Turkey — The IRONMAN Group',
-    role: 'Official volunteer · registration, support staff, translator, aid station manager and desk help',
+    role: 'Official volunteer: registration, support staff, translator, aid station manager and desk help',
     points: [
       'Supported athletes through registration and information.',
       'Enhanced the event experience through organisation and communication.',

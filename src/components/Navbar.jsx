@@ -19,7 +19,7 @@ export default function Navbar() {
         trigger: `#${id}`,
         start: 'top 40%',
         end: 'bottom 40%',
-        onToggle: (self) => self.isActive && setActive(id),
+        onToggle: (self) => setActive((now) => (self.isActive ? id : now === id ? null : now)),
       });
     });
     ScrollTrigger.create({ start: 40, end: 'max', onToggle: (self) => setScrolled(self.isActive) });
@@ -57,7 +57,7 @@ export default function Navbar() {
           {fullName}
         </a>
 
-        <ul className="hidden gap-7 text-[0.95rem] md:flex">
+        <ul className="hidden gap-5 text-[0.95rem] md:flex lg:gap-7">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a

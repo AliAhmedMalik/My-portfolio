@@ -6,6 +6,7 @@ import { gsap, useGSAP, prefersReducedMotion } from '../utils/motion';
 import { useReveal } from '../hooks/useReveal';
 import SpotlightCard from '../components/reactbits/SpotlightCard';
 import SectionTitle from '../components/SectionTitle';
+import { useScroll } from '../hooks/useLenis';
 
 export default function Skills({ onShow }) {
   const root = useRef(null);
@@ -42,8 +43,7 @@ export default function Skills({ onShow }) {
       <div className="container-page">
         <SectionTitle
           id="skills-title"
-          eyebrow="Skills & languages"
-          title="What I know and practise"
+          title="Skills and languages"
           intro="Choose a skill to see what it means and where I have used it."
         />
         <div className="md:grid md:grid-cols-[1.3fr_1fr] md:gap-14">
@@ -99,6 +99,7 @@ export default function Skills({ onShow }) {
 }
 
 function SkillDetail({ skill, onShow }) {
+  const { scrollTo } = useScroll();
   const used = skill.usedIn.map((id) => experience.find((x) => x.id === id)).filter(Boolean);
 
   return (
@@ -113,6 +114,20 @@ function SkillDetail({ skill, onShow }) {
         <h3 className="text-xl md:text-2xl">{skill.name}</h3>
         <p className="mt-2 text-muted">{skill.text}</p>
         <p className="mt-4 text-sm font-semibold text-accent">Where I have used it</p>
+        {skill.research && (
+          <button
+            type="button"
+            onClick={() => scrollTo('#research', { offset: -64 })}
+            className="group mt-1 flex w-full items-center justify-between gap-4 border-b border-line py-2 text-left hover:text-accent"
+          >
+            Supplier360 Rwanda, my research project
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-accent transition-transform group-hover:translate-x-1"
+            />
+          </button>
+        )}
         {used.length > 0 ? (
           <ul className="mt-1 divide-y divide-line">
             {used.map((x) => (

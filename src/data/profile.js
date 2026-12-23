@@ -10,12 +10,11 @@ export const profile = {
 
   title: 'Supplies & Procurement Management student',
   school: 'University of Kigali',
-  degreeFocus: 'Supply Chain Management · Procurement and Logistics',
   location: 'Kigali, Rwanda',
   classOf: '2028',
 
   intro:
-    'This is my personal and academic portfolio: a place to share who I am, what I have studied and worked on, and where I hope to go next.',
+    'I am researching how public institutions in Rwanda can judge their suppliers on evidence, and developing software to put the idea to the test.',
 
   about: [
     'Hi, I’m Ali Ahmed, a Pakistani national studying for a Bachelor of Science with Honours in Supplies & Procurement Management at the University of Kigali.',

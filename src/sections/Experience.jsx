@@ -37,8 +37,7 @@ export default function Experience({ filter, onFilter }) {
       <div className="container-page">
         <SectionTitle
           id="experience-title"
-          eyebrow="Experience & volunteering"
-          title="What I have done"
+          title="Experience and volunteering"
           intro="Work in Antwerp, volunteering, an organisation I started, and some buying and selling of my own."
         />
 

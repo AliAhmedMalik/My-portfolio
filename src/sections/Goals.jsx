@@ -9,7 +9,7 @@ export default function Goals() {
   return (
     <section id="goals" ref={root} aria-labelledby="goals-title" className="border-t border-line bg-white section-y">
       <div className="container-page">
-        <SectionTitle id="goals-title" eyebrow="Looking ahead" title="What I aim to achieve" />
+        <SectionTitle id="goals-title" title="What I aim to achieve" />
         <ol className="grid gap-8 md:grid-cols-3">
           {goals.map((g, i) => (
             <li key={g.title} data-reveal>

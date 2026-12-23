@@ -11,9 +11,9 @@ export default function About({ onShow }) {
   const root = useRef(null);
   useReveal(root);
   return (
-    <section id="about" ref={root} aria-labelledby="about-title" className="border-t border-line bg-white section-y">
+    <section id="about" ref={root} aria-labelledby="about-title" className="bg-white section-y">
       <div className="container-page grid gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
-        <SectionTitle id="about-title" eyebrow="About" title="Who I am" />
+        <SectionTitle id="about-title" title="About me" />
         <div className="space-y-6 text-lg leading-relaxed">
           <ScrollReveal
             baseRotation={0}

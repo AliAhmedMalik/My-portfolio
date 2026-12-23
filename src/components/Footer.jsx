@@ -7,10 +7,10 @@ export default function Footer() {
     <footer className="border-t border-line">
       <div className="container-page flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {fullName} · {profile.location}
+          © {new Date().getFullYear()} {fullName}, {profile.location}
         </p>
         <button type="button" onClick={() => scrollTo(0)} className="w-fit hover:text-ink">
-          Back to top ↑
+          Back to top
         </button>
       </div>
     </footer>
