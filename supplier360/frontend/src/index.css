@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+  --color-navy: #12284c;
+  --color-navy-deep: #0d1e3a;
+  --color-navy-line: #26406b;
+  --color-royal: #2457d6;
+  --color-royal-dark: #1b45b0;
+  --color-royal-tint: #eaf0fd;
+  --color-emerald: #0b8059;
+  --color-emerald-dark: #08684a;
+  --color-emerald-tint: #e4f5ee;
+  --color-page: #f4f6f9;
+  --color-line: #dce2eb;
+  --color-ink: #16202e;
+  --color-soft: #55627a;
+  --color-amber: #8a5200;
+  --color-amber-tint: #fdf1dc;
+  --color-danger: #b3261e;
+  --color-danger-tint: #fcebea;
+  --color-delivery: #2457d6;
+  --color-quality: #12a878;
+  --color-compliance: #e08a1e;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  body { @apply bg-page font-sans text-[15px] leading-normal text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, select, summary, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-royal); outline-offset: 2px; }
+  table { font-variant-numeric: tabular-nums; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(13 30 58 / 0.5); }
+}
+
+@utility field { @apply w-full rounded-md border border-[#b9c3d3] bg-white px-3 py-2 text-ink placeholder:text-[#7b879b] hover:border-[#8d9ab0] disabled:bg-page; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  aside, header.topbar, .no-print { display: none !important; }
+  main { margin: 0 !important; }
+}
