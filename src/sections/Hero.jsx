@@ -29,6 +29,9 @@ export default function Hero() {
           <p data-hero className="mt-5 max-w-xl text-xl text-ink/85 md:text-2xl md:leading-snug">
             {profile.title} at the {profile.school}.
           </p>
+          <p data-hero className="mt-2 text-muted">
+            {profile.degreeFocus}
+          </p>
           <p data-hero className="mt-5 max-w-xl text-muted">
             {profile.intro}
           </p>
@@ -37,7 +40,7 @@ export default function Hero() {
               <MapPin size={16} aria-hidden="true" /> {profile.location}
             </li>
             <li className="flex items-center gap-2">
-              <GraduationCap size={16} aria-hidden="true" /> Class of 2028
+              <GraduationCap size={16} aria-hidden="true" /> Class of {profile.classOf}
             </li>
           </ul>
           <div data-hero className="mt-9 flex flex-wrap gap-3">
@@ -68,9 +71,9 @@ export default function Hero() {
           data-hero
           src={profile.portrait.src}
           alt={profile.portrait.alt}
-          width="788"
-          height="788"
-          className="mx-auto w-56 rounded-full md:w-72"
+          width="591"
+          height="709"
+          className="mx-auto w-52 rounded-lg border border-line object-cover md:w-64"
         />
       </div>
     </section>

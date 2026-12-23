@@ -13,8 +13,8 @@ export default function Projects() {
         <SectionTitle
           id="projects-title"
           eyebrow="Projects"
-          title="Things I have worked on"
-          intro="Personal projects I have completed. I will add new work here as I go."
+          title="Personal projects"
+          intro="Two small websites I have built. I will add new projects here as I complete them."
         />
         <ul className="grid gap-8 md:grid-cols-2">
           {projects.map((p) => (

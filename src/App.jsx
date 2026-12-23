@@ -5,7 +5,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './sections/Hero';
 import About from './sections/About';
-import Journey from './sections/Journey';
+import Education from './sections/Education';
+import Experience from './sections/Experience';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Goals from './sections/Goals';
@@ -30,7 +31,8 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Journey />
+        <Education />
+        <Experience />
         <Skills />
         <Projects />
         <Goals />

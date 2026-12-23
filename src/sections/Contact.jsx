@@ -15,7 +15,7 @@ export default function Contact() {
           id="contact-title"
           eyebrow="Contact"
           title="Say hello"
-          intro="If you would like to talk about my studies, a project or supply chains in general, I am happy to hear from you."
+          intro="If you would like to talk about my studies, my projects or supply chains in general, I am happy to hear from you."
         />
         <div className="flex flex-wrap gap-3" data-reveal>
           <a

@@ -1,5 +1,5 @@
 /**
- * PROJECTS — things I have built or worked on. Add new ones to this list.
+ * PROJECTS — personal projects. Add new ones to this list.
  * image: import a file from src/assets/images (or set image: null).
  */
 import weather from '../assets/images/project-weather.webp';
