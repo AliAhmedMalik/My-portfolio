@@ -3,8 +3,6 @@ import { experience, experienceTypes } from '../data/journey';
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../utils/motion';
 import { useReveal } from '../hooks/useReveal';
 import Deal from '../components/Deal';
-import MediaGrid from '../components/MediaGrid';
-import PhotoStrip from '../components/PhotoStrip';
 import SectionTitle from '../components/SectionTitle';
 
 export default function Experience({ filter, onFilter }) {
@@ -63,10 +61,8 @@ export default function Experience({ filter, onFilter }) {
         <ul className="divide-y divide-line border-y border-line">
           {shown.map((x) => (
             <li key={x.id} id={`exp-${x.id}`}>
-              {/* the photo strip pins this inner block, never the <li>, so React can add and remove entries safely */}
               <div
-                data-entry={x.gallery !== 'strip' || undefined}
-                data-strip-entry={x.gallery === 'strip' || undefined}
+                data-entry
                 className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-10"
               >
                 <p className="text-sm font-semibold text-accent md:pt-1.5">{x.dates}</p>
@@ -79,8 +75,6 @@ export default function Experience({ filter, onFilter }) {
                     ))}
                   </ul>
                   {x.deal && <Deal {...x.deal} />}
-                  {x.images && x.gallery !== 'strip' && <MediaGrid images={x.images} />}
-                  {x.gallery === 'strip' && <PhotoStrip images={x.images} label={`Photos from ${x.title}`} />}
                 </div>
               </div>
             </li>

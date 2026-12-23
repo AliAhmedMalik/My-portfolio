@@ -1,11 +1,3 @@
-import mensMentalLogo from '../assets/images/mensmental-logo.webp';
-import mensMentalPoster from '../assets/images/mensmental-poster.webp';
-import mensMentalInfographic from '../assets/images/mensmental-infographic.webp';
-import ironmanTeam from '../assets/images/ironman-team.webp';
-import ironmanFinish from '../assets/images/ironman-finish.webp';
-import ironmanDesk from '../assets/images/ironman-desk.webp';
-import ironmanCertificate from '../assets/images/ironman-certificate.webp';
-
 /**
  * EDUCATION — most recent first. Taken from LinkedIn and the high school diploma.
  */
@@ -40,10 +32,8 @@ export const education = [
  * id:   used by the map and the skills to link here
  * type: one of experienceTypes below
  *
- * Optional extras for an entry:
+ * Optional extra for an entry:
  *   deal:    a small buy/sell example { title, place, text, buy, sell, sold }
- *   images:  [{ src, alt, width, height, caption }]
- *   gallery: 'grid' (default) or 'strip' (moves sideways as you scroll)
  */
 
 export const experienceTypes = [
@@ -114,29 +104,6 @@ export const experience = [
       'Created and led an organisation raising awareness of men’s mental health.',
       'Directed and produced a short film, and published a book on raising awareness that was later displayed in my school’s library.',
     ],
-    images: [
-      {
-        src: mensMentalPoster,
-        width: 929,
-        height: 1300,
-        alt: 'Men’s Mental awareness poster on a wall, with the message “Together, let’s end the silence and ensure no man battles alone.”',
-        caption: 'Awareness poster',
-      },
-      {
-        src: mensMentalLogo,
-        width: 1000,
-        height: 750,
-        alt: 'Men’s Mental logo with the line “Break the Silence, Embrace the Strength”',
-        caption: 'Logo',
-      },
-      {
-        src: mensMentalInfographic,
-        width: 1400,
-        height: 788,
-        alt: 'Infographic, “How do we prevent this?”: encourage positive masculinity, youth mentoring programmes, workshops on narrative therapy, technology-free zones and physical activity',
-        caption: 'Infographic',
-      },
-    ],
   },
   {
     dates: 'Mar 2023',
@@ -170,37 +137,6 @@ export const experience = [
       'Supported athletes through registration and information.',
       'Enhanced the event experience through organisation and communication.',
       'Helped organise and run the aid stations.',
-    ],
-    gallery: 'strip',
-    images: [
-      {
-        src: ironmanTeam,
-        width: 1400,
-        height: 985,
-        alt: 'Ali with other volunteers at the IRONMAN 70.3 Turkey registration desk',
-        caption: 'With the registration team',
-      },
-      {
-        src: ironmanFinish,
-        width: 850,
-        height: 1122,
-        alt: 'Volunteers on the red carpet and rows of medals, seen from under the medal tent',
-        caption: 'Medals ready for the athletes',
-      },
-      {
-        src: ironmanDesk,
-        width: 775,
-        height: 1106,
-        alt: 'Ali talking with an event organiser at the trouble desk',
-        caption: 'At the trouble desk',
-      },
-      {
-        src: ironmanCertificate,
-        width: 900,
-        height: 1200,
-        alt: 'Official volunteer certificate from the eighth edition of IRONMAN 70.3 Turkey',
-        caption: 'Volunteer certificate, November 2022',
-      },
     ],
   },
 ];
