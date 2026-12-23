@@ -48,22 +48,22 @@ export const education = [
 
 export const experience = [
   {
-    dates: '2026 – present',
+    dates: '2026 – Aug 2026',
     title: 'Neighborhood Bagels',
     role: 'Kitchen manager / floor manager · Antwerp, Belgium',
     points: [
-      'Coordinate kitchen and floor staff.',
-      'Prepare ingredients and toppings, make bagels and handle inventory.',
+      'Coordinated kitchen and floor staff.',
+      'Prepared ingredients and toppings, made bagels and handled inventory.',
     ],
   },
   {
-    dates: 'Dec 2025 – present',
+    dates: 'Dec 2025 – Aug 2026',
     title: 'The Prep Kitchen',
     role: 'Server, prep cook and dishwasher · Antwerp, Belgium',
     points: [
-      'Prepare ingredients and support kitchen staff to ensure fast, consistent service.',
-      'Serve customers and manage table turnover during busy shifts.',
-      'Maintain cleanliness and hygiene standards across kitchen and dining areas.',
+      'Prepared ingredients and supported kitchen staff to ensure fast, consistent service.',
+      'Served customers and managed table turnover during busy shifts.',
+      'Maintained cleanliness and hygiene standards across kitchen and dining areas.',
     ],
   },
   {
