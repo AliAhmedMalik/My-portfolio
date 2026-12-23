@@ -2,7 +2,9 @@
 
 Personal and academic portfolio of **Ali Ahmed**, a Procurement & Supply Chain Management student at the University of Kigali, Rwanda.
 
-Built with React + Vite, Tailwind CSS, GSAP (gentle scroll fade-ins), Lenis (smooth scrolling) and Lucide icons.
+Built with React + Vite, Tailwind CSS, GSAP + ScrollTrigger (all animation), Lenis (smooth scrolling, driven by GSAP's ticker), React Bits and Lucide icons.
+
+React Bits components live in `src/components/reactbits/`: `SplitText` (name in the hero), `ScrollReveal` (first About paragraph), `AnimatedContent` (photos and video) and `SpotlightCard` (project cards). `ScrollReveal` is lightly edited to render a paragraph instead of a heading.
 
 ## Run it
 
@@ -19,7 +21,7 @@ All text lives in `src/data/`. Change the text inside the quotes and keep the qu
 | What | File |
 | --- | --- |
 | Name, headline, intro, About paragraphs, email, portrait | `src/data/profile.js` |
-| Academic journey and experience & activities | `src/data/journey.js` |
+| Education, experience & volunteering, photos and video | `src/data/journey.js` |
 | Skills | `src/data/skills.js` |
 | Projects | `src/data/projects.js` |
 | Looking ahead (goals) | `src/data/goals.js` |

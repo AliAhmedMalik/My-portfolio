@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { ScrollTrigger, useGSAP } from '../utils/motion';
+import { gsap, ScrollTrigger, useGSAP } from '../utils/motion';
 import { navLinks } from '../data/navigation';
 import { fullName } from '../data/profile';
 import { useScroll } from '../hooks/useLenis';
 
 export default function Navbar() {
   const { scrollTo } = useScroll();
+  const progress = useRef(null);
   const [active, setActive] = useState(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -21,6 +22,13 @@ export default function Navbar() {
       });
     });
     ScrollTrigger.create({ start: 40, end: 'max', onToggle: (self) => setScrolled(self.isActive) });
+
+    // thin reading-progress line under the bar
+    gsap.fromTo(
+      progress.current,
+      { scaleX: 0 },
+      { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } },
+    );
   });
 
   useEffect(() => {
@@ -87,6 +95,11 @@ export default function Navbar() {
           ))}
         </ul>
       )}
+      <span
+        ref={progress}
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-accent"
+      />
     </header>
   );
 }

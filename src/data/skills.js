@@ -9,6 +9,9 @@ export const skillGroups = [
   {
     title: 'From experience',
     items: [
+      'Inventory handling',
+      'Staff coordination',
+      'Customer service',
       'Event logistics & coordination',
       'Registration & information desks',
       'Negotiating',
