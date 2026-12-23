@@ -16,7 +16,7 @@ export default function Experience() {
           id="experience-title"
           eyebrow="Experience & volunteering"
           title="What I have done"
-          intro="Volunteering, an organisation I started, and some buying and selling of my own."
+          intro="Work in Antwerp, volunteering, an organisation I started, and some buying and selling of my own."
         />
         <ul className="divide-y divide-line border-y border-line">
           {experience.map((x) => (

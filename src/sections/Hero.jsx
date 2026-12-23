@@ -95,7 +95,7 @@ export default function Hero() {
 
         <div data-portrait-wrap className="mx-auto w-52 md:w-64">
           <div data-portrait className="overflow-hidden rounded-lg">
-            <img src={profile.portrait.src} alt={profile.portrait.alt} width="591" height="709" className="w-full" />
+            <img src={profile.portrait.src} alt={profile.portrait.alt} width="270" height="329" className="w-full" />
           </div>
         </div>
       </div>

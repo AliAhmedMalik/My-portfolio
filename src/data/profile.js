@@ -19,7 +19,7 @@ export const profile = {
 
   about: [
     'Hi, I’m Ali Ahmed, a Pakistani national studying for a Bachelor of Science with Honours in Supplies & Procurement Management at the University of Kigali.',
-    'I grew up in Rwanda and completed my high school diploma in Türkiye, which sparked my interest in supply chain, procurement and business operations. I have also lived in Antwerp, Belgium.',
+    'I grew up in Rwanda and completed my high school diploma in Türkiye, which sparked my interest in supply chain, procurement and business operations. I have also lived and worked in Antwerp, Belgium.',
     'My multicultural background and experiences have shaped my perspective, and I speak English, Urdu and Turkish.',
   ],
 

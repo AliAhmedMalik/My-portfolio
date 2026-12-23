@@ -37,7 +37,7 @@ export const education = [
 ];
 
 /**
- * EXPERIENCE & VOLUNTEERING — most recent first. Taken from the CV.
+ * EXPERIENCE & VOLUNTEERING — most recent first. Taken from the CVs.
  *
  * Optional extras for an entry:
  *   deal:    a small buy/sell example { title, text, buy, sell, stock }
@@ -47,6 +47,31 @@ export const education = [
  */
 
 export const experience = [
+  {
+    dates: '2026 – present',
+    title: 'Neighborhood Bagels',
+    role: 'Kitchen manager / floor manager · Antwerp, Belgium',
+    points: [
+      'Coordinate kitchen and floor staff.',
+      'Prepare ingredients and toppings, make bagels and handle inventory.',
+    ],
+  },
+  {
+    dates: 'Dec 2025 – present',
+    title: 'The Prep Kitchen',
+    role: 'Server, prep cook and dishwasher · Antwerp, Belgium',
+    points: [
+      'Prepare ingredients and support kitchen staff to ensure fast, consistent service.',
+      'Serve customers and manage table turnover during busy shifts.',
+      'Maintain cleanliness and hygiene standards across kitchen and dining areas.',
+    ],
+  },
+  {
+    dates: 'Jan 2026 – Jun 2026',
+    title: 'Baroque Baroque Catering',
+    role: 'Extra staff · Antwerp, Belgium',
+    points: ['Supported catering events with setup, service and breakdown, and assisted in the kitchen.'],
+  },
   {
     dates: 'Jun 2024',
     title: 'Reselling',
