@@ -5,6 +5,9 @@ import santa from './assets/santa.webp';
 // "MY DEAR FRIEND". A link ending in ?to=David also sets it.
 export const FRIEND_NAME = '';
 
+// Who the page is from. Shown before the letter, on it, and at the very end.
+export const FROM = 'Ali Ahmed in Africa wishes you:';
+
 export const LETTER = {
   title: 'MERRY CHRISTMAS, MY DEAR FRIEND!',
   lines: [

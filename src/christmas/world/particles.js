@@ -105,16 +105,29 @@ export function createSparks(count, shared) {
   pts.renderOrder = 8;
 
   let head = 0;
+  let fresh = 0; // sparks written since the last upload
   const emit = (p, v, c, birth, life, size, gravity) => {
     const i = head;
     head = (head + 1) % count;
+    fresh = Math.min(count, fresh + 1);
     attrs.position.setXYZ(i, p.x, p.y, p.z);
     attrs.aVel.setXYZ(i, v.x, v.y, v.z);
     attrs.aCol.setXYZ(i, c.r, c.g, c.b);
     attrs.aLife.setXYZW(i, birth, life, size, gravity);
-    for (const a of Object.values(attrs)) a.needsUpdate = true;
   };
-  return { points: pts, emit };
+  /** Send only the new sparks to the graphics card. */
+  const flush = () => {
+    if (!fresh) return;
+    const start = (head - fresh + count) % count;
+    const first = Math.min(fresh, count - start);
+    for (const a of Object.values(attrs)) {
+      a.addUpdateRange(start * a.itemSize, first * a.itemSize);
+      if (first < fresh) a.addUpdateRange(0, (fresh - first) * a.itemSize);
+      a.needsUpdate = true;
+    }
+    fresh = 0;
+  };
+  return { points: pts, emit, flush };
 }
 
 /* ------------------------------------------- the starlight that writes */

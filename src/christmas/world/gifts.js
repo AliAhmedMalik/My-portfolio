@@ -77,8 +77,8 @@ export function createGifts(shared) {
     const g = new THREE.Group();
     g.position.set(s.x, 0.02, s.z);
     g.rotation.y = s.ry;
-    const foil = new THREE.MeshPhysicalMaterial({ map: paper(...s.paper), roughness: 0.34, metalness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.25 });
-    const satin = new THREE.MeshPhysicalMaterial({ color: s.ribbon, roughness: 0.3, metalness: 0.3, clearcoat: 0.25 });
+    const foil = new THREE.MeshStandardMaterial({ map: paper(...s.paper), roughness: 0.32, metalness: 0.35 });
+    const satin = new THREE.MeshStandardMaterial({ color: s.ribbon, roughness: 0.28, metalness: 0.3 });
 
     const body = new THREE.Mesh(new RoundedBoxGeometry(s.w, s.h, s.w, 3, 0.06).translate(0, s.h / 2, 0), foil);
     const band = 0.3;

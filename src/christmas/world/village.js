@@ -32,8 +32,8 @@ class Bucket {
 }
 
 const box = new THREE.BoxGeometry(1, 1, 1);
-const ball = new THREE.IcosahedronGeometry(1, 1);
-const flake = new THREE.SphereGeometry(1, 12, 8);
+const ball = new THREE.IcosahedronGeometry(1, 0);
+const flake = new THREE.SphereGeometry(1, 9, 6);
 const cone = new THREE.ConeGeometry(1, 1, 4);
 const pole = new THREE.CylinderGeometry(1, 1, 1, 8);
 const wreath = new THREE.TorusGeometry(1, 0.34, 6, 18);
@@ -72,7 +72,7 @@ const HOUSES = [
   [38, -40, 7, 7, 5, '#33526e'],
 ];
 
-export function createVillage(quality) {
+export async function createVillage(quality, breathe) {
   const group = new THREE.Group();
   const matte = new Bucket();
   const snow = new Bucket();
@@ -81,7 +81,8 @@ export function createVillage(quality) {
   const smoke = [];
   const rnd = seeded(24);
 
-  HOUSES.forEach(([x, z, w, d, h, wall, church], hi) => {
+  for (const [hi, [x, z, w, d, h, wall, church]] of HOUSES.entries()) {
+    if (hi % 3 === 2) await breathe();
     const y = groundHeight(x, z) - 0.25;
     const yaw = Math.atan2(-x, 10 - z);
     const base = local(x, y, z, 1, 1, 1, 0, yaw, 0);
@@ -154,7 +155,8 @@ export function createVillage(quality) {
     }
     const front = new THREE.Vector3(0, 0, d / 2 + 2.2).applyMatrix4(base);
     pools.push([front.x, front.z, 4.6, 0.75]);
-  });
+  }
+  await breathe();
 
   // lantern-lit path to the tree
   for (let i = 0; i < 5; i++)
@@ -171,16 +173,19 @@ export function createVillage(quality) {
       pools.push([x, z, 2.7, 0.85]);
     }
 
-  const matteMesh = matte.mesh(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
-  const snowMesh = snow.mesh(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }));
+  const matteMesh = matte.mesh(new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const snowMesh = snow.mesh(new THREE.MeshLambertMaterial({ vertexColors: true }));
   matteMesh.castShadow = snowMesh.castShadow = matteMesh.receiveShadow = true;
   const glowMesh = glow.mesh(new THREE.MeshBasicMaterial({ vertexColors: true }));
-  group.add(matteMesh, snowMesh, glowMesh, createGround(pools), createForest(quality.pines));
+  await breathe();
+  group.add(matteMesh, snowMesh, glowMesh, createGround(pools));
+  await breathe();
+  group.add(createForest(quality.pines));
   return { group, smoke };
 }
 
 function createGround(pools) {
-  const N = 210;
+  const N = 150;
   const g = new THREE.PlaneGeometry(2, 2, N, N).rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   const glow = new Float32Array(p.count);
@@ -199,7 +204,7 @@ function createGround(pools) {
   }
   g.setAttribute('aGlow', new THREE.BufferAttribute(glow, 1));
   g.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({ color: '#b3c6ea', roughness: 0.92 });
+  const mat = new THREE.MeshLambertMaterial({ color: '#b3c6ea' });
   mat.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nattribute float aGlow; varying float vGlow; varying vec3 vW;')
@@ -244,7 +249,7 @@ function createForest(count) {
     }
   }
   const proto = b.mesh();
-  const mesh = new THREE.InstancedMesh(proto.geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide }), count);
+  const mesh = new THREE.InstancedMesh(proto.geometry, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), count);
   let placed = 0;
   for (let tries = 0; placed < count && tries < 20000; tries++) {
     const a = rnd() * Math.PI * 2;

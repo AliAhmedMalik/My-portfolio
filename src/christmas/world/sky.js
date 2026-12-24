@@ -3,17 +3,22 @@ import { FRAG_END, noise, rand } from './util';
 
 export const MOON = new THREE.Vector3(-0.86, 0.5, -1).normalize();
 
-export function createSky(shared, steps) {
-  const group = new THREE.Group();
-  const dome = new THREE.Mesh(
-    new THREE.SphereGeometry(420, 48, 32),
+/**
+ * The northern lights are costly to compute and move slowly, so they are
+ * painted into one small round texture of the whole sky, a few times a second.
+ */
+function createAurora(shared, steps, size) {
+  const target = new THREE.WebGLRenderTarget(size, size, { type: THREE.HalfFloatType, depthBuffer: false });
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(
+    new THREE.PlaneGeometry(2, 2),
     new THREE.ShaderMaterial({
-      side: THREE.BackSide,
+      uniforms: shared,
+      depthTest: false,
       depthWrite: false,
-      uniforms: { ...shared, uMoon: { value: MOON }, uAurora: { value: 1 } },
-      vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+      vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = vec4(position.xy, 0., 1.); }`,
       fragmentShader: `
-        varying vec3 vD; uniform float uTime, uAurora; uniform vec3 uMoon;
+        varying vec2 vP; uniform float uTime;
         float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
         float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
           return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
@@ -26,12 +31,10 @@ export function createSky(shared, steps) {
           return pow(r, 9.) * rays;
         }
         void main(){
-          vec3 d = normalize(vD);
-          float y = max(d.y, 0.);
-          vec3 c = mix(vec3(.030,.082,.185), vec3(.0045,.0105,.045), pow(smoothstep(0.,.75,y),.6));
-          c += vec3(.16,.085,.035) * exp(-y*15.) * .55;
+          float r2 = min(dot(vP,vP), 1.);
+          vec3 d = vec3(vP.x*2., 1.-r2, vP.y*2.) / (1.+r2);
           vec3 a = vec3(0.);
-          if(d.y > .015){
+          {
             for(int i=0;i<${steps};i++){
               float f = float(i)/${steps.toFixed(1)};
               float hh = .85 + f*.95;
@@ -40,8 +43,45 @@ export function createSky(shared, steps) {
               tint = mix(tint, vec3(.75,.35,.62), smoothstep(.7,1.,f)*.55);
               a += tint * curtain(p) * exp(-f*2.3);
             }
-            a *= ${(1.75 / steps).toFixed(3)} * smoothstep(.015,.22,d.y) * (1.-smoothstep(.72,1.,d.y)*.6);
+            a *= ${(1.75 / steps).toFixed(3)} * smoothstep(.0,.22,d.y) * (1.-smoothstep(.72,1.,d.y)*.6);
           }
+          gl_FragColor = vec4(a, 1.);
+        }`,
+    }),
+  );
+  quad.frustumCulled = false;
+  return {
+    texture: target.texture,
+    paint(renderer) {
+      renderer.setRenderTarget(target);
+      renderer.render(quad, camera);
+      renderer.setRenderTarget(null);
+    },
+  };
+}
+
+export function createSky(shared, steps, size) {
+  const group = new THREE.Group();
+  const aurora = createAurora(shared, steps, size);
+  group.userData.paint = aurora.paint;
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(420, 48, 32),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: { uMoon: { value: MOON }, uAurora: { value: 1 }, uSky: { value: aurora.texture } },
+      vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+      fragmentShader: `
+        varying vec3 vD; uniform float uAurora; uniform vec3 uMoon; uniform sampler2D uSky;
+        float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+        float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+          return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+        void main(){
+          vec3 d = normalize(vD);
+          float y = max(d.y, 0.);
+          vec3 c = mix(vec3(.030,.082,.185), vec3(.0045,.0105,.045), pow(smoothstep(0.,.75,y),.6));
+          c += vec3(.16,.085,.035) * exp(-y*15.) * .55;
+          vec3 a = texture2D(uSky, d.xz / (1. + y) * .5 + .5).rgb * smoothstep(.015,.1,d.y);
           c += a * uAurora;
           float m = dot(d, uMoon);
           float disc = smoothstep(.99925,.99945,m);
@@ -53,7 +93,7 @@ export function createSky(shared, steps) {
         }`,
     }),
   );
-  dome.renderOrder = -10;
+  dome.renderOrder = 1; // drawn after the village, so hidden sky costs nothing
   group.add(dome);
 
   const N = 1700;
@@ -128,7 +168,7 @@ export function createMountains() {
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     g.setIndex(idx);
     g.computeVertexNormals();
-    group.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false, side: THREE.DoubleSide })));
+    group.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })));
   });
   return group;
 }

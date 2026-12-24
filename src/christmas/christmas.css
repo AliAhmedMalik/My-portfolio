@@ -57,11 +57,9 @@ h1, .title {
 
 .glass {
   color: var(--snow);
-  background: linear-gradient(155deg, rgb(28 62 110 / 0.5), rgb(6 16 44 / 0.66) 55%, rgb(9 58 48 / 0.5));
+  background: linear-gradient(155deg, rgb(27 60 108 / 0.86), rgb(7 19 52 / 0.88) 55%, rgb(8 56 48 / 0.86));
   border: 1px solid rgb(248 230 189 / 0.3);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24), 0 30px 80px rgb(0 4 20 / 0.55);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
 }
 
 .gold-button {
@@ -75,6 +73,7 @@ h1, .title {
   color: #2a1a02;
   background: linear-gradient(180deg, #fff1c6, #f2c55c 46%, #cf9327);
   box-shadow: inset 0 1px 0 #fffbe9, inset 0 -2px 5px rgb(120 70 0 / 0.45), 0 0 34px rgb(255 190 80 / 0.5), 0 10px 30px rgb(0 0 0 / 0.4);
+  isolation: isolate;
   transition: box-shadow 0.35s;
 }
 .gold-button:hover { box-shadow: inset 0 1px 0 #fffbe9, inset 0 -2px 5px rgb(120 70 0 / 0.45), 0 0 70px rgb(255 200 100 / 0.85), 0 10px 30px rgb(0 0 0 / 0.4); }
@@ -86,9 +85,7 @@ h1, .title {
   border: 1px solid rgb(248 230 189 / 0.5);
   color: var(--champagne);
   font-weight: 600;
-  background: rgb(8 24 58 / 0.62);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgb(8 24 58 / 0.8);
   transition: background 0.25s, border-color 0.25s, transform 0.25s;
 }
 .glass-button:hover { background: rgb(12 107 71 / 0.75); border-color: var(--gold); }
@@ -119,8 +116,18 @@ h1, .title {
 }
 .invite h1 { max-width: 15em; font-size: clamp(2.3rem, 6.2vw, 5rem); }
 .invite h1 span, .finale h1 span { display: inline-block; white-space: pre; }
-.unlock { font-size: clamp(0.98rem, 1.6vw, 1.2rem); animation: breathe 2.6s ease-in-out infinite; touch-action: manipulation; }
-@keyframes breathe { 50% { box-shadow: inset 0 1px 0 #fffbe9, inset 0 -2px 5px rgb(120 70 0 / 0.45), 0 0 78px rgb(255 196 92 / 0.85), 0 10px 30px rgb(0 0 0 / 0.4); } }
+.unlock { font-size: clamp(0.98rem, 1.6vw, 1.2rem); touch-action: manipulation; }
+/* the glow breathes by fading a still layer, which costs almost nothing */
+.unlock::before, .mystery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 78px 6px rgb(255 196 92 / 0.9);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 .spark {
   position: absolute;
   pointer-events: none;
@@ -133,6 +140,9 @@ h1, .title {
 
 .film-title { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--pad); text-align: center; pointer-events: none; }
 .film-title h1 { max-width: 11em; font-size: clamp(2.7rem, 8vw, 6.6rem); }
+
+.film-title.credit { align-items: start; padding-top: 17vh; }
+.credit h1 { max-width: 10.4em; font-size: clamp(2.1rem, 6vw, 5rem); text-wrap: wrap; }
 
 /* ------------------------------------------------------------- chapters */
 
@@ -169,6 +179,8 @@ h1, .title {
 .letter .title { font-size: clamp(1.65rem, 2.7vw, 2.4rem); margin-bottom: 0.9rem; }
 .letter p { color: #fbeecb; font-size: clamp(1.08rem, 1.3vw, 1.2rem); line-height: 1.48; }
 .letter p + p { margin-top: 0.72rem; }
+.letter .from { margin-bottom: 0.35rem; font-size: clamp(1.2rem, 1.7vw, 1.45rem); font-weight: 650; color: var(--gold); }
+.finale .from { text-shadow: 0 1px 8px #01040f, 0 0 20px #01040f; font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 650; color: var(--gold); }
 .letter .close { text-wrap: balance; font-weight: 700; color: var(--gold); }
 
 .whisper {
@@ -221,7 +233,7 @@ h1, .title {
 .wish-done .title { font-size: clamp(2.1rem, 5.2vw, 4rem); max-width: 13em; }
 
 .last { position: absolute; inset: auto 0 clamp(7rem, 19vh, 11rem); display: grid; place-items: center; padding: 0 var(--pad); }
-.mystery { font-size: clamp(1rem, 1.8vw, 1.25rem); animation: breathe 1.7s ease-in-out infinite; }
+.mystery { font-size: clamp(1rem, 1.8vw, 1.25rem); }
 
 .finale {
   position: absolute;
@@ -233,12 +245,11 @@ h1, .title {
   gap: 1.1rem;
   padding: var(--pad) var(--pad) clamp(1.6rem, 5vh, 3.4rem);
   text-align: center;
-  background: linear-gradient(to top, rgb(2 6 24 / 0.86), rgb(2 6 24 / 0.6) 26%, transparent 48%);
+  background: linear-gradient(to top, rgb(2 6 24 / 0.86), rgb(2 6 24 / 0.66) 30%, transparent 54%);
   pointer-events: none;
 }
 .finale button { pointer-events: auto; }
-.finale h1 { max-width: 18em; font-size: clamp(2.4rem, 5.6vw, 5.2rem); animation: ember 3.4s ease-in-out infinite; }
-@keyframes ember { 50% { text-shadow: 0 0 46px rgb(255 196 92 / 0.95), 0 2px 14px rgb(1 4 18 / 0.7); } }
+.finale h1 { max-width: 18em; font-size: clamp(2.4rem, 5.6vw, 5.2rem); }
 .finale p { max-width: 36em; font-size: clamp(1.1rem, 1.9vw, 1.4rem); text-wrap: balance; text-shadow: 0 1px 10px #01040f; }
 
 /* ------------------------------------------------------------ interface */
@@ -357,7 +368,6 @@ h1, .title {
   .with-photo p { font-size: 1.1rem; }
   .with-photo button { margin-top: 0.9rem; }
   .gold-button, .wish .gold-button { padding-inline: 1.1em; font-size: 0.92rem; letter-spacing: 0.01em; }
-  .glass { -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
 }
 @media (max-height: 520px) {
   .caption { top: 0.9rem; }
@@ -380,5 +390,5 @@ h1, .title {
 .flat-shout { font: 700 clamp(3rem, 12vw, 9rem)/1 var(--display); color: var(--champagne); }
 
 @media (prefers-reduced-motion: reduce) {
-  .unlock, .mystery, .finale h1 { animation: none; }
+  .unlock::before, .mystery::before { animation: none; }
 }

@@ -35,7 +35,7 @@ To remove a whole section, delete its line (for example `<Goals />`) in `src/App
 
 A separate page at `/christmas/`, not linked from the portfolio. It uses Three.js and Framer Motion, and all its music is generated in the browser.
 
-- Text, friend's name and the photo in the golden present: `src/christmas/content.js`
+- Text, friend's name, the "from" line and the photo in the golden present: `src/christmas/content.js`
 - Personal link without editing anything: add `?to=David` to the address
 - 3D scene: `src/christmas/world/`, music and sounds: `src/christmas/audio.js`
 - While running `npm run dev`, `/christmas/?at=tree` jumps to a chapter (`letter`, `gifts`, `tree`, `wish`, `last`)

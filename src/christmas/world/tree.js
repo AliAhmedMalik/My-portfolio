@@ -32,7 +32,7 @@ function branchGeometry(rnd) {
       dir.normalize();
       const l = 0.13 * (1.15 - f * 0.45);
       tip.copy(a).addScaledVector(dir, l);
-      side.crossVectors(dir, new THREE.Vector3(0.2, 1, 0.1)).normalize().multiplyScalar(0.0125);
+      side.crossVectors(dir, new THREE.Vector3(0.2, 1, 0.1)).normalize().multiplyScalar(0.0155);
       pos.push(a.x - side.x, a.y - side.y, a.z - side.z, a.x + side.x, a.y + side.y, a.z + side.z, tip.x, tip.y, tip.z);
       const up = dir.y > 0.05 && rnd() < 0.16;
       for (let k = 0; k < 3; k++) {
@@ -45,11 +45,11 @@ function branchGeometry(rnd) {
   };
   const O = new THREE.Vector3();
   const X = new THREE.Vector3(1, 0, 0);
-  twig(O, X, 1, 34);
+  twig(O, X, 1, 26);
   for (let i = 0; i < 6; i++)
     for (const s of [-1, 1]) {
       const f = 0.12 + i * 0.145;
-      twig(new THREE.Vector3(f, 0, 0), new THREE.Vector3(0.72, -0.05, s * 0.7).normalize(), 0.42 * (1.05 - f * 0.75), 15);
+      twig(new THREE.Vector3(f, 0, 0), new THREE.Vector3(0.72, -0.05, s * 0.7).normalize(), 0.42 * (1.05 - f * 0.75), 11);
     }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -113,23 +113,26 @@ export function createTree(quality, shared) {
   const n = quality.branches;
   const branches = new THREE.InstancedMesh(
     branchGeometry(rnd),
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }),
+    new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }),
     n,
   );
   const o = new THREE.Object3D();
   o.rotation.order = 'YZX';
+  let placed = 0;
   for (let i = 0; i < n; i++) {
     const t = 1 - (1 - ((i + 0.5) / n) * 0.997) ** 0.62; // even cover, a little denser at the top
     const R = radius(t);
     const a = i * 2.39996;
+    if (Math.sin(a) > 0.4) continue; // the far side is never seen
     const len = Math.max(0.65, R * (0.6 + rnd() * 0.16));
     const start = Math.max(0, R - len) * 0.98;
     o.position.set(Math.cos(a) * start, yAt(t) + rnd() * 0.24, -Math.sin(a) * start);
     o.rotation.set((rnd() - 0.5) * 0.7, a, -0.3 + t * 0.75 + (rnd() - 0.5) * 0.2);
     o.scale.set(len, len * 0.95, Math.min(len, 1.9) * (0.9 + rnd() * 0.3));
     o.updateMatrix();
-    branches.setMatrixAt(i, o.matrix);
+    branches.setMatrixAt(placed++, o.matrix);
   }
+  branches.count = placed;
   branches.castShadow = true;
   branches.frustumCulled = false;
   group.add(branches);
@@ -177,8 +180,8 @@ export function createTree(quality, shared) {
 
   /* gold bead garland, draped in the gaps between the light rows */
   const B = quality.beads;
-  const metal = (color, extra) => new THREE.MeshPhysicalMaterial({ color, metalness: 0.92, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.5, ...extra });
-  const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6), metal('#e9b445'), B);
+  const metal = (color, extra) => new THREE.MeshStandardMaterial({ color, metalness: 0.92, roughness: 0.14, envMapIntensity: 1.6, ...extra });
+  const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 6, 5), metal('#e9b445'), B);
   for (let i = 0; i < B; i++) {
     const t = 1 - Math.sqrt(1 - ((i + 0.5) / B) * 0.96);
     const a = t * Math.PI * 2 * 6.5 + 1;
@@ -194,7 +197,7 @@ export function createTree(quality, shared) {
 
   /* small glass baubles */
   const S = 110;
-  const small = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 16, 12), metal('#ffffff'), S);
+  const small = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 12, 9), metal('#ffffff'), S);
   const c = new THREE.Color();
   for (let i = 0; i < S; i++) {
     const t = 1 - Math.sqrt(1 - ((i + 0.5) / S) * 0.94);
@@ -210,7 +213,7 @@ export function createTree(quality, shared) {
   group.add(small);
 
   /* the twelve that hold a message */
-  const sphere = new THREE.SphereGeometry(0.42, 40, 28);
+  const sphere = new THREE.SphereGeometry(0.42, 28, 20);
   const cap = new THREE.CylinderGeometry(0.1, 0.12, 0.13, 14).translate(0, 0.46, 0);
   const capMat = metal('#f0c766');
   const ornaments = ORNAMENTS.map(([a, t], i) => {

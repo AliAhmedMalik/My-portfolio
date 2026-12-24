@@ -35,8 +35,8 @@ const CHAMPAGNE = new THREE.Color('#ffe9bd');
 function pickQuality() {
   const small = Math.min(window.innerWidth, window.innerHeight) < 700 || window.matchMedia('(pointer: coarse)').matches;
   return small
-    ? { small, dpr: 1.6, snow: 2200, sparks: 9000, dust: 6500, burst: 90, branches: 620, lights: 420, beads: 260, pines: 130, sky: 7, shadow: 1024, samples: 0 }
-    : { small, dpr: 1.75, snow: 5200, sparks: 22000, dust: 13000, burst: 190, branches: 1150, lights: 620, beads: 420, pines: 260, sky: 13, shadow: 2048, samples: 4 };
+    ? { small, dpr: 1.25, snow: 1300, sparks: 8000, dust: 4200, burst: 80, branches: 560, lights: 380, beads: 220, pines: 110, sky: 8, skySize: 384, shadow: 1024, samples: 0 }
+    : { small, dpr: 1.25, snow: 3200, sparks: 20000, dust: 8000, burst: 170, branches: 1000, lights: 560, beads: 380, pines: 200, sky: 11, skySize: 640, shadow: 1536, samples: 2 };
 }
 
 export class World {
@@ -48,7 +48,7 @@ export class World {
     this.q = pickQuality();
     this.keepQuality = new URLSearchParams(window.location.search).get('quality') === 'high';
 
-    const r = new THREE.WebGLRenderer({ canvas, antialias: !this.q.samples, powerPreference: 'high-performance' });
+    const r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     this.renderer = r;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.05;
@@ -75,14 +75,15 @@ export class World {
     this.showUntil = 0;
     this.nextShell = 0;
 
-    this.build();
+    this.flashLight = new THREE.DirectionalLight('#fff', 0); // fireworks lighting the snow
+    this.flashLight.position.set(0, 40, 14);
+    this.buildStarlight();
 
     this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: this.q.samples }));
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.5, 0.9);
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
-    this.useBloom = true;
 
     this.resize = this.resize.bind(this);
     this.onMove = (e) => {
@@ -94,11 +95,30 @@ export class World {
     this.resize();
   }
 
-  build() {
+  /** Stars, snow and sparks: all the opening needs, so it can start at once. */
+  buildStarlight() {
     const { scene, shared, q } = this;
-    const land = new THREE.Group();
-    this.land = land;
-    scene.add(land);
+    this.land = new THREE.Group();
+    this.land.visible = false;
+    scene.add(this.land);
+    this.snow = createSnow(q.snow, shared);
+    this.sparks = createSparks(q.sparks, shared);
+    this.dust = createDust(q.dust, shared);
+    this.dust.points.position.z = -10;
+    this.camera.add(this.dust.points);
+    this.flash = halo('#ffe2a6', 1, 0);
+    this.flash.position.z = -8;
+    this.flash.material.depthTest = false;
+    this.camera.add(this.flash);
+    this.comet = halo('#fff0cc', 2, 0);
+    this.comet.material.depthTest = false;
+    scene.add(this.snow, this.sparks.points, this.comet);
+  }
+
+  /** The village and everything in it, built in small steps between frames. */
+  async buildLand() {
+    const { scene, shared, q, land } = this;
+    const breathe = () => new Promise((r) => setTimeout(r, 24));
 
     // A tiny lit room, baked into a reflection map for the glass and gold.
     const room = new THREE.Scene();
@@ -118,6 +138,7 @@ export class World {
     scene.environment = pm.fromScene(room, 0.015).texture;
     scene.environmentIntensity = 0.32;
     pm.dispose();
+    await breathe();
 
     const moon = new THREE.DirectionalLight('#a9c6ff', 1.45);
     moon.position.copy(MOON).multiplyScalar(70);
@@ -127,46 +148,61 @@ export class World {
     Object.assign(moon.shadow.camera, { left: -42, right: 42, top: 42, bottom: -42, near: 1, far: 180 });
     moon.shadow.bias = -0.0012;
     moon.shadow.normalBias = 0.06;
-    land.add(moon, new THREE.HemisphereLight('#4a76c0', '#1a2440', 0.6));
+    land.add(moon, new THREE.HemisphereLight('#4a76c0', '#1a2440', 1.0));
     const warm = new THREE.PointLight('#ffb45e', 70, 26, 1.8);
     warm.position.set(0, 4.5, 12.5);
     const crown = new THREE.PointLight('#ffd08a', 40, 20, 1.8);
     crown.position.set(0, 14, 4.5);
-    this.flashLight = new THREE.DirectionalLight('#fff', 0);
-    this.flashLight.position.set(0, 40, 14);
     land.add(warm, crown, this.flashLight);
 
-    this.sky = createSky(shared, q.sky);
-    const village = createVillage(q);
+    this.sky = createSky(shared, q.sky, q.skySize);
+    this.sky.userData.paint(this.renderer);
+    await breathe();
+    const mountains = createMountains();
+    await breathe();
+    const village = await createVillage(q, breathe);
+    await breathe();
     this.tree = createTree(q, shared);
+    await breathe();
     this.gifts = createGifts(shared);
-    land.add(this.sky, createMountains(), village.group, createSmoke(village.smoke, shared), this.tree.group, this.gifts.group);
-
-    this.snow = createSnow(q.snow, shared);
-    this.sparks = createSparks(q.sparks, shared);
-    this.dust = createDust(q.dust, shared);
-    this.dust.points.position.z = -10;
-    this.camera.add(this.dust.points);
-    this.flash = halo('#ffe2a6', 1, 0);
-    this.flash.position.z = -8;
-    this.flash.material.depthTest = false;
-    this.camera.add(this.flash);
-    this.comet = halo('#fff0cc', 2, 0);
-    this.comet.material.depthTest = false;
-    scene.add(this.snow, this.sparks.points, this.comet);
+    land.add(this.sky, mountains, village.group, createSmoke(village.smoke, shared), this.tree.group, this.gifts.group);
 
     this.tree.ornaments.forEach((o, i) => this.hotspots.set(`ornament-${i}`, { obj: o, size: 1.05 }));
     this.gifts.gifts.forEach((g, i) => this.hotspots.set(`gift-${i}`, { obj: g, size: g.userData.spec.w * 1.35, lift: g.userData.spec.h * 0.6 }));
     this.hotspots.set('star', { obj: this.tree.star, size: 2.1 });
   }
 
-  /** Compile everything while the screen is still dark, so nothing stutters later. */
-  async ready() {
-    this.renderer.shadowMap.needsUpdate = true;
-    await this.renderer.compileAsync(this.scene, this.camera);
-    this.applyCamera(0);
-    this.composer.render();
-    this.land.visible = false;
+  /** Resolves when the village can be shown. Safe to call more than once. */
+  prepareLand() {
+    this.landReady ||= this.buildLand().then(() => this.warmUp());
+    return this.landReady;
+  }
+
+  /** Compile and upload the village off screen, so its first frame is smooth. */
+  async warmUp() {
+    const { renderer: r, scene, land } = this;
+    const tiny = new THREE.WebGLRenderTarget(8, 8, { type: THREE.HalfFloatType, samples: this.q.samples });
+    const eye = new THREE.PerspectiveCamera(FOV, 1.6, 0.1, 900);
+    const { pos, look } = this.resolve('finale');
+    eye.position.copy(pos);
+    eye.lookAt(look);
+    // Shaders depend on the lights and the target, so set both while compiling.
+    land.visible = true;
+    r.setRenderTarget(tiny);
+    const compiled = r.compileAsync(scene, eye);
+    r.setRenderTarget(null);
+    land.visible = false;
+    await compiled;
+    land.visible = true;
+    r.shadowMap.needsUpdate = true;
+    r.setRenderTarget(tiny);
+    r.render(scene, eye);
+    r.setRenderTarget(null);
+    land.visible = false;
+    tiny.dispose();
+  }
+
+  start() {
     this.last = performance.now();
     this.renderer.setAnimationLoop(() => this.frame());
   }
@@ -249,21 +285,23 @@ export class World {
     }
     this.applyCamera(dt);
     if (this.land.visible) this.placeHotspots();
-    if (this.useBloom) this.composer.render();
-    else this.renderer.render(this.scene, this.camera);
+    this.sparks.flush();
+    this.tick = (this.tick || 0) + 1;
+    if (this.land.visible && this.tick % 5 === 0) this.sky.userData.paint(this.renderer);
+    this.composer.render();
   }
 
   /** Trade sharpness, then bloom, for smoothness on slower devices. */
   watchSpeed(raw) {
     if (this.keepQuality || raw > 0.5 || !this.land.visible) return;
-    this.avg = this.avg ? this.avg * 0.97 + raw * 0.03 : raw;
+    this.avg = this.avg ? this.avg * 0.93 + raw * 0.07 : raw;
     this.sinceChange = (this.sinceChange || 0) + raw;
-    if (this.sinceChange < 2.2 || this.avg < 1 / 40) return;
+    if (this.sinceChange < 1 || this.avg < 1 / 48) return;
     this.sinceChange = 0;
     this.avg = 0;
-    if (this.dpr > 1.05) this.dpr = Math.max(1, this.dpr * 0.75);
-    else if (this.useBloom) this.useBloom = false;
-    else if (this.dpr > 0.7) this.dpr = 0.7;
+    if (this.dpr > 1) this.dpr = Math.max(0.85, this.dpr * 0.78);
+    else if (this.bloom.enabled) this.bloom.enabled = false;
+    else if (this.dpr > 0.6) this.dpr = 0.6;
     else return;
     this.resize();
   }
@@ -307,6 +345,7 @@ export class World {
   bind(id, el) {
     const h = this.hotspots.get(id);
     if (h) h.el = el;
+    else if (el) this.prepareLand().then(() => el.isConnected && this.bind(id, el));
   }
 
   hover(id, on) {
@@ -325,8 +364,12 @@ export class World {
       const px = Math.max(44, (h.size / d / Math.tan(THREE.MathUtils.degToRad(FOV / 2))) * this.h * 0.5);
       const x = (v.x * 0.5 + 0.5) * this.w;
       const y = (-v.y * 0.5 + 0.5) * this.h;
-      h.el.style.width = h.el.style.height = `${px.toFixed(1)}px`;
-      h.el.style.transform = `translate(${(x - px / 2).toFixed(1)}px, ${(y - px / 2).toFixed(1)}px)`;
+      const size = Math.round(px / 4) * 4;
+      if (h.el.offsetSize !== size) {
+        h.el.offsetSize = size;
+        h.el.style.width = h.el.style.height = `${size}px`;
+      }
+      h.el.style.transform = `translate(${Math.round(x - size / 2)}px, ${Math.round(y - size / 2)}px)`;
     }
   }
 
@@ -481,7 +524,7 @@ export class World {
     this.burst(this.camera.localToWorld(V(0, -1.2, -9)), { n: 420, speed: 8, life: 1.8, size: 0.14, gravity: 0.4 });
     // rush forward through the stars...
     this.tween(1.5, (k) => (dust.u.uWarp.value = k), ease.in);
-    await this.wait(1.05);
+    await Promise.all([this.wait(1.05), this.prepareLand()]);
     this.whiteout(this.reduced ? 0.4 : 1.2, 2.4);
     await this.wait(0.28);
     // ...and come out above the valley
@@ -584,7 +627,8 @@ export class World {
   }
 
   /** Development shortcut: stand in a chapter without the opening. */
-  jump(name) {
+  async jump(name) {
+    await this.prepareLand();
     this.land.visible = true;
     this.renderer.shadowMap.needsUpdate = true;
     this.station = name;

@@ -12,11 +12,14 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 61 37 96 38 68 59 78 93 50 73 22 93 32 59 4 38 39 37z' fill='%23f0c25a'/></svg>" />
     <style>
       html, body { margin: 0; background: #010208; }
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; }
+      .boot i { width: 10px; height: 10px; border-radius: 50%; background: #ffe9b8; box-shadow: 0 0 40px 14px #f0c25a88; animation: boot 1.1s ease-in-out infinite alternate; }
+      @keyframes boot { to { transform: scale(1.8); } }
     </style>
   </head>
   <body>
     <noscript><p style="padding: 2rem; color: #f6e3b4; font-family: serif">This Christmas surprise needs JavaScript. Please turn it on and reload.</p></noscript>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><i></i></div></div>
     <script type="module" src="/src/christmas/main.jsx"></script>
   </body>
 </html>

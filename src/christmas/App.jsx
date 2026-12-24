@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m as motion } from 'framer-motion';
 import { Music, VolumeX } from 'lucide-react';
-import { World } from './world';
 import { createFallbackWorld } from './fallback';
 import { Sound } from './audio';
-import { FRIEND_NAME, GIFTS, LETTER, ORNAMENTS, SECRET } from './content';
+import { FRIEND_NAME, FROM, GIFTS, LETTER, ORNAMENTS, SECRET } from './content';
 
 const friend = (new URLSearchParams(window.location.search).get('to') || FRIEND_NAME || 'my dear friend').trim().slice(0, 40).toUpperCase();
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +34,7 @@ function wrap(text, max) {
   return lines;
 }
 
-export default function App() {
+export default function App({ engine }) {
   const canvas = useRef(null);
   const world = useRef(null);
   const sound = useRef(null);
@@ -66,20 +65,23 @@ export default function App() {
         setPhase('invite');
       },
     });
+    // build the village while the invitation is on screen
+    world.current.prepareLand();
   }, [play]);
 
   useEffect(() => {
     let live = true;
     (async () => {
-      await Promise.all([document.fonts.load('700 100px Almendra'), document.fonts.load('400 20px "Alegreya Variable"')]).catch(() => {});
-      if (!live) return;
       try {
+        const [{ World }] = await Promise.all([engine, document.fonts.load('700 100px Almendra').catch(() => {})]);
+        if (!live) return;
         world.current = new World(canvas.current, {
           reduced,
           onBoom: (p) => sound.current.play('boom', p),
           onLaunch: () => sound.current.play('launch'),
         });
-        await world.current.ready();
+        world.current.start();
+        if (import.meta.env.DEV) window.__world = world.current;
       } catch (e) {
         console.warn('3D is not available, showing the simple version.', e);
         world.current = createFallbackWorld();
@@ -88,7 +90,7 @@ export default function App() {
       if (!live) return;
       const at = import.meta.env.DEV && new URLSearchParams(window.location.search).get('at');
       if (at) {
-        world.current.jump(at);
+        await world.current.jump(at);
         setChapter(at);
         setPhase('world');
       } else intro();
@@ -115,6 +117,7 @@ export default function App() {
     play('click');
     setMessage(null);
     setChapter(id);
+    if (id === 'gifts') for (const g of GIFTS) if (g.photo) new Image().src = g.photo.src;
     world.current.go(id);
   };
 
@@ -189,6 +192,7 @@ export default function App() {
   const step = CHAPTERS.findIndex((c) => c.id === chapter);
 
   return (
+    <LazyMotion features={domAnimation} strict>
     <MotionConfig reducedMotion="user">
       <main className={`stage phase-${phase} ${flat ? 'flat' : ''}`}>
         <canvas ref={canvas} className="scene" aria-hidden="true" />
@@ -212,14 +216,13 @@ export default function App() {
           {phase === 'invite' && <Invite key={`invite-${run}`} onUnlock={unlock} />}
 
           {phase === 'reveal' && (
-            <motion.div
-              key="reveal"
-              className="film-title"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: [0, 0, 1, 1, 0], scale: 1.05, transition: { duration: 6.4, times: [0, 0.32, 0.46, 0.8, 1], ease: 'linear' } }}
-              exit={{ opacity: 0 }}
-            >
-              <h1>A Christmas magic just for you ✨</h1>
+            <motion.div key="reveal" exit={{ opacity: 0 }}>
+              <motion.div className="film-title" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: [0, 1, 1, 0], scale: 1.03 }} transition={{ delay: 1.9, duration: 3.3, times: [0, 0.25, 0.75, 1], ease: 'linear' }}>
+                <h1>A Christmas magic just for you ✨</h1>
+              </motion.div>
+              <motion.div className="film-title credit" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: [0, 1, 1, 0], scale: 1.03 }} transition={{ delay: 5.4, duration: 4.2, times: [0, 0.2, 0.82, 1], ease: 'linear' }}>
+                <h1>{FROM}</h1>
+              </motion.div>
             </motion.div>
           )}
 
@@ -263,6 +266,7 @@ export default function App() {
 
           {phase === 'finale' && (
             <motion.section key="finale" className="finale" {...fade}>
+              <p className="from">{FROM}</p>
               <h1>
                 {`MERRY CHRISTMAS, ${friend}! 🎄❤️`.split(' ').map((w, i) => (
                   <motion.span
@@ -320,6 +324,7 @@ export default function App() {
         <AnimatePresence>{dialog && <Surprise key="dialog" data={dialog} onClose={() => { play('click'); setDialog(null); }} />}</AnimatePresence>
       </main>
     </MotionConfig>
+    </LazyMotion>
   );
 }
 
@@ -368,10 +373,10 @@ function Invite({ onUnlock }) {
   };
   const words = 'Someone special deserves a little Christmas magic...'.split(' ');
   return (
-    <motion.section className="invite" exit={{ opacity: 0, scale: 1.5, filter: 'blur(8px)', transition: { duration: 0.8, ease: 'easeIn' } }}>
+    <motion.section className="invite" exit={{ opacity: 0, scale: 1.5, transition: { duration: 0.8, ease: 'easeIn' } }}>
       <h1>
         {words.map((w, i) => (
-          <motion.span key={i} initial={{ opacity: 0, y: 14, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.7 + i * 0.17, duration: 0.9 }}>
+          <motion.span key={i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + i * 0.17, duration: 0.9 }}>
             {w}{' '}
           </motion.span>
         ))}
@@ -404,13 +409,14 @@ function Letter() {
   }, [shown, all]);
   const line = (i, node, cls) =>
     shown > i && (
-      <motion.p key={i} className={cls} initial={{ opacity: 0, y: 12, textShadow: '0 0 26px rgba(255,205,110,1)' }} animate={{ opacity: 1, y: 0, textShadow: '0 0 12px rgba(255,205,110,.28)' }} transition={{ duration: 1.7 }}>
+      <motion.p key={i} className={cls} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.7 }}>
         {node}
       </motion.p>
     );
   return (
     <motion.article className="letter glass" initial={{ opacity: 0, y: 80, rotateX: 38 }} animate={{ opacity: 1, y: 0, rotateX: 0, transition: { duration: 1.5, ease: [0.16, 1, 0.3, 1] } }} exit={{ opacity: 0, y: 40, transition: { duration: 0.4 } }}>
       <div className="letter-body" ref={body} tabIndex={0} role="region" aria-label="Your letter" onWheel={() => (held.current = true)} onTouchMove={() => (held.current = true)} onClick={() => setShown(all)}>
+        <p className="from">{FROM}</p>
         <Title>
           🎄 {LETTER.title} ❤️
         </Title>
